@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    padding: 20px;
+  }
+  .form-box {
+    background: white;
+    max-width: 500px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  h2 {
+    text-align: center;
+    color: #333;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+  .gender {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+  }
+  .gender input {
+    width: auto;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+<div class="form-box">
+  <h2>Student Registration Form</h2>
+
+  <form action="#" method="post">
+
+    <label>Full Name:</label>
+    <input type="text" name="fullname" placeholder="Enter full name" required>
+
+    <label>Date of Birth:</label>
+    <input type="date" name="dob" required>
+
+    <label>Gender:</label>
+    <div class="gender">
+      <label><input type="radio" name="gender" value="Male"> Male</label>
+      <label><input type="radio" name="gender" value="Female"> Female</label>
+    </div>
+
+    <label>Phone Number:</label>
+    <input type="tel" name="phone" placeholder="Enter phone number" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" placeholder="Enter email">
+
+    <label>Class / Grade:</label>
+    <select name="class" required>
+      <option value="">-- Select Class --</option>
+      <option>Primary 1</option>
+      <option>Primary 2</option>
+      <option>Primary 3</option>
+      <option>Primary 4</option>
+      <option>Primary 5</option>
+      <option>Primary 6</option>
+      <option>Primary 7</option>
+      <option>Primary 8</option>
+      <option>Senior 1</option>
+      <option>Senior 2</option>
+      <option>Senior 3</option>
+      <option>Senior 4</option>
+    </select>
+
+    <label>Payam / Address:</label>
+    <textarea name="address" rows="3" placeholder="Enter your address"></textarea>
+
+    <label>Parent / Guardian Name:</label>
+    <input type="text" name="guardian" placeholder="Enter guardian name">
+
+    <label>Parent Phone:</label>
+    <input type="tel" name="guardian_phone" placeholder="Enter guardian phone">
+
+    <button type="submit">Register Student</button>
+
+  </form>
+</div>
+
+</body>
+</html>
