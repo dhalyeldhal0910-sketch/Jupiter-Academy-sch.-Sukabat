@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Student Registration Form</title>
 <style>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</body>
+</html>
   body {
     font-family: Arial, sans-serif;
     background: #f2f2f2;
@@ -111,6 +115,283 @@
     <input type="tel" name="guardian_phone" placeholder="Enter guardian phone">
 
     <button type="submit">Register Student</button>
+/* Student Registration Form - style.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  padding: 20px;
+}
+
+.form-box {
+  background: white;
+  max-width: 500px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #333;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #007bff;
+}
+
+.gender {
+  display: flex;
+  gap: 15px;
+  margin-top: 5px;
+}
+
+.gender label {
+  font-weight: normal;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gender input {
+  width: auto;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+// ==========================================
+// JUPITER ACADEMY - script.js
+// ==========================================
+
+// Wait until page loads
+document.addEventListener("DOMContentLoaded", function() {
+
+  // ===== 1. REGISTRATION FORM =====
+  const form = document.querySelector("form");
+
+  if (form) {
+    form.addEventListener("submit", function(e) {
+      e.preventDefault(); // Stop page from reloading
+
+      // Get values
+      const fullName = form.querySelector('input[type="text"]').value.trim();
+      const dob = form.querySelector('input[type="date"]').value;
+      const phone = form.querySelectorAll('input[type="tel"]')[0].value.trim();
+      const email = form.querySelector('input[type="email"]').value.trim();
+      const classSelect = form.querySelector("select").value;
+      const gender = form.querySelector('input[name="gender"]:checked');
+      const address = form.querySelector("textarea").value.trim();
+
+      // ===== VALIDATION =====
+      if (fullName === "") {
+        alert("Please enter your full name!");
+        return;
+      }
+
+      if (fullName.length < 3) {
+        alert("Full name is too short!");
+        return;
+      }
+
+      if (dob === "") {
+        alert("Please select your date of birth!");
+        return;
+      }
+
+      if (!gender) {
+        alert("Please select your gender!");
+        return;
+      }
+
+      if (phone === "") {
+        alert("Please enter your phone number!");
+        return;
+      }
+
+      if (phone.length < 9) {
+        alert("Phone number is not correct! Must be at least 9 numbers.");
+        return;
+      }
+
+      if (classSelect === "") {
+        alert("Please select your class!");
+        return;
+      }
+
+      if (email !== "" && !email.includes("@")) {
+        alert("Please enter a correct email! Example: name@gmail.com");
+        return;
+      }
+
+      // ===== SAVE STUDENT DATA =====
+      const student = {
+        name: fullName,
+        dob: dob,
+        gender: gender.value,
+        phone: phone,
+        email: email,
+        class: classSelect,
+        address: address,
+        dateRegistered: new Date().toLocaleDateString()
+      };
+
+      // Save to browser storage
+      let students = JSON.parse(localStorage.getItem("jupiterStudents")) || [];
+      students.push(student);
+      localStorage.setItem("jupiterStudents", JSON.stringify(students));
+
+      // ===== SUCCESS MESSAGE =====
+      alert("Congratulations " + fullName + "!\nYou have been registered at Jupiter Academy for " + classSelect + ".\nWelcome to Jupiter Academy!");
+
+      // Show welcome on page
+      const successMsg = document.createElement("p");
+      successMsg.textContent = "✅ Welcome " + fullName + "! Your registration was successful.";
+      successMsg.style.color = "green";
+      successMsg.style.textAlign = "center";
+      successMsg.style.fontWeight = "bold";
+      successMsg.style.marginTop = "15px";
+      form.appendChild(successMsg);
+
+      // Clear form
+      form.reset();
+
+      // Print option
+      if (confirm("Do you want to print your registration?")) {
+        window.print();
+      }
+    });
+  }
+
+  // ===== 2. RULES PAGE - AGREE CHECKBOX =====
+  // Add this checkbox in rules.html if you want:
+  // <input type="checkbox" id="agree"> I agree to school rules
+
+  const agreeBox = document.getElementById("agree");
+  const registerBtn = document.getElementById("registerBtn");
+
+  if (agreeBox && registerBtn) {
+    registerBtn.disabled = true;
+    registerBtn.style.opacity = "0.5";
+
+    agreeBox.addEventListener("change", function() {
+      if (agreeBox.checked) {
+        registerBtn.disabled = false;
+        registerBtn.style.opacity = "1";
+        registerBtn.textContent = "Continue to Registration →";
+      } else {
+        registerBtn.disabled = true;
+        registerBtn.style.opacity = "0.5";
+        registerBtn.textContent = "Please Agree to Rules First";
+      }
+    });
+  }
+
+  // ===== 3. SHOW TOTAL REGISTERED STUDENTS =====
+  const countBox = document.getElementById("studentCount");
+  if (countBox) {
+    let students = JSON.parse(localStorage.getItem("jupiterStudents")) || [];
+    countBox.textContent = "Total Registered Students: " + students.length;
+  }
+
+  // ===== 4. GREETING BY TIME =====
+  const greeting = document.getElementById("greeting");
+  if (greeting) {
+    const hour = new Date().getHours();
+    if (hour < 12) {
+      greeting.textContent = "Good Morning, Welcome to Jupiter Academy!";
+    } else if (hour < 17) {
+      greeting.textContent = "Good Afternoon, Welcome to Jupiter Academy!";
+    } else {
+      greeting.textContent = "Good Evening, Welcome to Jupiter Academy!";
+    }
+  }
+
+  // ===== 5. PHONE NUMBER - ONLY NUMBERS =====
+  const phoneInputs = document.querySelectorAll('input[type="tel"]');
+  phoneInputs.forEach(function(input) {
+    input.addEventListener("input", function() {
+      this.value = this.value.replace(/[^0-9+]/g, "");
+    });
+  });
+
+  // ===== 6. SHOW / HIDE PASSWORD - if you add password later =====
+  const showBtn = document.getElementById("showPassword");
+  if (showBtn) {
+    showBtn.addEventListener("click", function() {
+      const pass = document.getElementById("password");
+      if (pass.type === "password") {
+        pass.type = "text";
+        showBtn.textContent = "Hide";
+      } else {
+        pass.type = "password";
+        showBtn.textContent = "Show";
+      }
+    });
+  }
+
+});
+
+// ===== 7. FUNCTION TO VIEW ALL STUDENTS (For Admin) =====
+function showAllStudents() {
+  let students = JSON.parse(localStorage.getItem("jupiterStudents")) || [];
+  if (students.length === 0) {
+    alert("No students registered yet.");
+    return;
+  }
+
+  let message = "JUPITER ACADEMY - REGISTERED STUDENTS:\n\n";
+  students.forEach(function(s, i) {
+    message += (i + 1) + ". " + s.name + " - " + s.class + " - " + s.phone + "\n";
+  });
+  alert(message);
+}
+
+// ===== 8. FUNCTION TO CLEAR ALL STUDENTS =====
+function clearStudents() {
+  if (confirm("Are you sure you want to delete all students?")) {
+    localStorage.removeItem("jupiterStudents");
+    alert("All students deleted!");
+  }
+}
 
   </form>
 </div>
